@@ -19,3 +19,7 @@
 - cursors/static/   : 全部 17 枚多 DPI 静态 .CUR（32–128px）
 - web/              : 网页 CSS 光标包
 - macos/            : Mousecape .cape 光标包
+
+【素材来源与版权】
+- 造型与设计来源于抖音创作者 @沫言. 的图文作品（https://v.douyin.com/-5lPKAah9H8/ ，2026-12-27）。
+- 粉丝向复刻，仅供个人学习交流与桌面美化，请勿商用；美术素材版权归原作者所有；脚本代码采用 MIT License 开源。
