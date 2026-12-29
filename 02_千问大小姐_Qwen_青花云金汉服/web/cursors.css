@@ -1,0 +1,31 @@
+/* CursorForge Web CSS Pack — 千问大小姐 (QWEN PORCELAIN HANFU CURSOR COLLECTION) */
+.cf-qwen, .cf-qwen * { cursor: url('./png64/01_Normal.png') 3 4, default; }
+.cf-qwen a, .cf-qwen button, .cf-qwen [role='button'] { cursor: url('./png64/15_Hand.png') 18 4, pointer !important; }
+.cf-qwen input[type='text'], .cf-qwen textarea { cursor: url('./png64/06_IBeam.png') 31 40, text !important; }
+.cf-qwen [disabled], .cf-qwen .disabled { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-qwen .cf-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-qwen .cf-help { cursor: url('./png64/02_Help.png') 3 4, help !important; }
+.cf-qwen .cf-progress { cursor: url('./png64/03_AppStarting.png') 3 4, progress !important; }
+.cf-qwen .cf-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-qwen .cf-move { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-qwen .cf-ns { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-qwen .cf-ew { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-qwen .cf-nwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-qwen .cf-nesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-qwen-arrow { cursor: url('./png64/01_Normal.png') 3 4, default !important; }
+.cf-qwen-help { cursor: url('./png64/02_Help.png') 3 4, help !important; }
+.cf-qwen-appstarting { cursor: url('./png64/03_AppStarting.png') 3 4, progress !important; }
+.cf-qwen-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-qwen-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-qwen-ibeam { cursor: url('./png64/06_IBeam.png') 31 40, text !important; }
+.cf-qwen-nwpen { cursor: url('./png64/07_NWPen.png') 3 59, crosshair !important; }
+.cf-qwen-no { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-qwen-sizens { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-qwen-sizewe { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-qwen-sizenwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-qwen-sizenesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-qwen-sizeall { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-qwen-uparrow { cursor: url('./png64/14_UpArrow.png') 25 4, n-resize !important; }
+.cf-qwen-hand { cursor: url('./png64/15_Hand.png') 18 4, pointer !important; }
+.cf-qwen-pin { cursor: url('./png64/16_Pin.png') 31 59, pointer !important; }
+.cf-qwen-person { cursor: url('./png64/17_Person.png') 3 4, pointer !important; }

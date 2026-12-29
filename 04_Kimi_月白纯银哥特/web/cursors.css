@@ -1,0 +1,31 @@
+/* CursorForge Web CSS Pack — Kimi (MOONLIT SILVER GOTHIC CURSOR COLLECTION) */
+.cf-kimi, .cf-kimi * { cursor: url('./png64/01_Normal.png') 3 4, default; }
+.cf-kimi a, .cf-kimi button, .cf-kimi [role='button'] { cursor: url('./png64/15_Hand.png') 25 5, pointer !important; }
+.cf-kimi input[type='text'], .cf-kimi textarea { cursor: url('./png64/06_IBeam.png') 30 40, text !important; }
+.cf-kimi [disabled], .cf-kimi .disabled { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-kimi .cf-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-kimi .cf-help { cursor: url('./png64/02_Help.png') 5 6, help !important; }
+.cf-kimi .cf-progress { cursor: url('./png64/03_AppStarting.png') 5 5, progress !important; }
+.cf-kimi .cf-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-kimi .cf-move { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-kimi .cf-ns { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-kimi .cf-ew { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-kimi .cf-nwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-kimi .cf-nesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-kimi-arrow { cursor: url('./png64/01_Normal.png') 3 4, default !important; }
+.cf-kimi-help { cursor: url('./png64/02_Help.png') 5 6, help !important; }
+.cf-kimi-appstarting { cursor: url('./png64/03_AppStarting.png') 5 5, progress !important; }
+.cf-kimi-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-kimi-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-kimi-ibeam { cursor: url('./png64/06_IBeam.png') 30 40, text !important; }
+.cf-kimi-nwpen { cursor: url('./png64/07_NWPen.png') 5 58, crosshair !important; }
+.cf-kimi-no { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-kimi-sizens { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-kimi-sizewe { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-kimi-sizenwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-kimi-sizenesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-kimi-sizeall { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-kimi-uparrow { cursor: url('./png64/14_UpArrow.png') 28 5, n-resize !important; }
+.cf-kimi-hand { cursor: url('./png64/15_Hand.png') 25 5, pointer !important; }
+.cf-kimi-pin { cursor: url('./png64/16_Pin.png') 31 59, pointer !important; }
+.cf-kimi-person { cursor: url('./png64/17_Person.png') 5 5, pointer !important; }

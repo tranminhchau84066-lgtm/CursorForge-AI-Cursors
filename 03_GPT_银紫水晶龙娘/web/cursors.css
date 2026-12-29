@@ -1,0 +1,31 @@
+/* CursorForge Web CSS Pack — GPT (SILVER CRYSTAL DRAGON CURSOR COLLECTION) */
+.cf-gpt, .cf-gpt * { cursor: url('./png64/01_Normal.png') 3 3, default; }
+.cf-gpt a, .cf-gpt button, .cf-gpt [role='button'] { cursor: url('./png64/15_Hand.png') 26 4, pointer !important; }
+.cf-gpt input[type='text'], .cf-gpt textarea { cursor: url('./png64/06_IBeam.png') 32 39, text !important; }
+.cf-gpt [disabled], .cf-gpt .disabled { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-gpt .cf-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-gpt .cf-help { cursor: url('./png64/02_Help.png') 5 5, help !important; }
+.cf-gpt .cf-progress { cursor: url('./png64/03_AppStarting.png') 3 4, progress !important; }
+.cf-gpt .cf-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-gpt .cf-move { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-gpt .cf-ns { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-gpt .cf-ew { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-gpt .cf-nwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-gpt .cf-nesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-gpt-arrow { cursor: url('./png64/01_Normal.png') 3 3, default !important; }
+.cf-gpt-help { cursor: url('./png64/02_Help.png') 5 5, help !important; }
+.cf-gpt-appstarting { cursor: url('./png64/03_AppStarting.png') 3 4, progress !important; }
+.cf-gpt-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-gpt-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-gpt-ibeam { cursor: url('./png64/06_IBeam.png') 32 39, text !important; }
+.cf-gpt-nwpen { cursor: url('./png64/07_NWPen.png') 5 58, crosshair !important; }
+.cf-gpt-no { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-gpt-sizens { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-gpt-sizewe { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-gpt-sizenwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-gpt-sizenesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-gpt-sizeall { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-gpt-uparrow { cursor: url('./png64/14_UpArrow.png') 28 5, n-resize !important; }
+.cf-gpt-hand { cursor: url('./png64/15_Hand.png') 26 4, pointer !important; }
+.cf-gpt-pin { cursor: url('./png64/16_Pin.png') 32 59, pointer !important; }
+.cf-gpt-person { cursor: url('./png64/17_Person.png') 3 4, pointer !important; }

@@ -1,0 +1,31 @@
+/* CursorForge Web CSS Pack — 克劳德 (CLAUDE SCHOLAR CURSOR COLLECTION) */
+.cf-claude, .cf-claude * { cursor: url('./png64/01_Normal.png') 4 3, default; }
+.cf-claude a, .cf-claude button, .cf-claude [role='button'] { cursor: url('./png64/15_Hand.png') 27 5, pointer !important; }
+.cf-claude input[type='text'], .cf-claude textarea { cursor: url('./png64/06_IBeam.png') 31 40, text !important; }
+.cf-claude [disabled], .cf-claude .disabled { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-claude .cf-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-claude .cf-help { cursor: url('./png64/02_Help.png') 5 5, help !important; }
+.cf-claude .cf-progress { cursor: url('./png64/03_AppStarting.png') 5 5, progress !important; }
+.cf-claude .cf-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-claude .cf-move { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-claude .cf-ns { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-claude .cf-ew { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-claude .cf-nwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-claude .cf-nesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-claude-arrow { cursor: url('./png64/01_Normal.png') 4 3, default !important; }
+.cf-claude-help { cursor: url('./png64/02_Help.png') 5 5, help !important; }
+.cf-claude-appstarting { cursor: url('./png64/03_AppStarting.png') 5 5, progress !important; }
+.cf-claude-wait { cursor: url('./png64/04_Wait.png') 32 32, wait !important; }
+.cf-claude-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-claude-ibeam { cursor: url('./png64/06_IBeam.png') 31 40, text !important; }
+.cf-claude-nwpen { cursor: url('./png64/07_NWPen.png') 5 58, crosshair !important; }
+.cf-claude-no { cursor: url('./png64/08_No.png') 32 32, not-allowed !important; }
+.cf-claude-sizens { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-claude-sizewe { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-claude-sizenwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-claude-sizenesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-claude-sizeall { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-claude-uparrow { cursor: url('./png64/14_UpArrow.png') 27 5, n-resize !important; }
+.cf-claude-hand { cursor: url('./png64/15_Hand.png') 27 5, pointer !important; }
+.cf-claude-pin { cursor: url('./png64/16_Pin.png') 31 59, pointer !important; }
+.cf-claude-person { cursor: url('./png64/17_Person.png') 5 5, pointer !important; }

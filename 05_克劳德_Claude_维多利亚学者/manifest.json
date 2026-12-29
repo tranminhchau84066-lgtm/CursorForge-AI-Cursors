@@ -1,0 +1,567 @@
+{
+  "slug": "claude",
+  "folder": "05_克劳德_Claude_维多利亚学者",
+  "cn_name": "克劳德",
+  "en_subtitle": "CLAUDE SCHOLAR CURSOR COLLECTION",
+  "tag_line": "维多利亚学者原创全套 17 枚多 DPI Windows 鼠标指针",
+  "role_badge": "10 枚 Q 版学者姿态",
+  "cape_file": "macos/Claude_Victorian_Scholar.cape",
+  "accent_hex": "#F5A85C",
+  "gold_hex": "#E6B875",
+  "bg_hex": "#1E130D",
+  "card_hex": "#2B1B12",
+  "dpi_sizes": [
+    128,
+    96,
+    64,
+    48,
+    32
+  ],
+  "dual_mode": true,
+  "slots": [
+    {
+      "id": "01_Normal",
+      "reg_key": "Arrow",
+      "cn_label": "正常选择",
+      "default_animated": true,
+      "is_ani": true,
+      "file": "cursors/animated/01_Normal.ani",
+      "static_file": "cursors/static/01_Normal.cur",
+      "animated_file": "cursors/animated/01_Normal.ani",
+      "frames": 18,
+      "jiffies": 4,
+      "ani_desc": "18帧 · 呼吸星闪",
+      "hotspot_norm": [
+        0.05647,
+        0.05412
+      ],
+      "hotspot_32": [
+        2,
+        2
+      ],
+      "hotspot_64": [
+        4,
+        3
+      ],
+      "hotspot_128": [
+        7,
+        7
+      ],
+      "static_bytes": 94877,
+      "animated_bytes": 760940,
+      "css_fallback": "default"
+    },
+    {
+      "id": "02_Help",
+      "reg_key": "Help",
+      "cn_label": "帮助选择",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/02_Help.cur",
+      "static_file": "cursors/static/02_Help.cur",
+      "animated_file": "cursors/animated/02_Help.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 问号悬浮星闪",
+      "hotspot_norm": [
+        0.07843,
+        0.07582
+      ],
+      "hotspot_32": [
+        2,
+        2
+      ],
+      "hotspot_64": [
+        5,
+        5
+      ],
+      "hotspot_128": [
+        10,
+        10
+      ],
+      "static_bytes": 91175,
+      "animated_bytes": 589238,
+      "css_fallback": "help"
+    },
+    {
+      "id": "03_AppStarting",
+      "reg_key": "AppStarting",
+      "cn_label": "后台运行",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/03_AppStarting.cur",
+      "static_file": "cursors/static/03_AppStarting.cur",
+      "animated_file": "cursors/animated/03_AppStarting.ani",
+      "frames": 20,
+      "jiffies": 3,
+      "ani_desc": "20帧 · 三星光环环绕",
+      "hotspot_norm": [
+        0.07701,
+        0.07701
+      ],
+      "hotspot_32": [
+        2,
+        2
+      ],
+      "hotspot_64": [
+        5,
+        5
+      ],
+      "hotspot_128": [
+        10,
+        10
+      ],
+      "static_bytes": 89514,
+      "animated_bytes": 734372,
+      "css_fallback": "progress"
+    },
+    {
+      "id": "04_Wait",
+      "reg_key": "Wait",
+      "cn_label": "加载中",
+      "default_animated": true,
+      "is_ani": true,
+      "file": "cursors/animated/04_Wait.ani",
+      "static_file": "cursors/static/04_Wait.cur",
+      "animated_file": "cursors/animated/04_Wait.ani",
+      "frames": 24,
+      "jiffies": 3,
+      "ani_desc": "24帧 · 双星3D环绕",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 93564,
+      "animated_bytes": 840126,
+      "css_fallback": "wait"
+    },
+    {
+      "id": "05_Crosshair",
+      "reg_key": "Crosshair",
+      "cn_label": "精确选择",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/05_Crosshair.cur",
+      "static_file": "cursors/static/05_Crosshair.cur",
+      "animated_file": "cursors/animated/05_Crosshair.ani",
+      "frames": 20,
+      "jiffies": 4,
+      "ani_desc": "20帧 · 准星呼吸锁定",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 88122,
+      "animated_bytes": 635018,
+      "css_fallback": "crosshair"
+    },
+    {
+      "id": "06_IBeam",
+      "reg_key": "IBeam",
+      "cn_label": "文本选择",
+      "default_animated": true,
+      "is_ani": true,
+      "file": "cursors/animated/06_IBeam.ani",
+      "static_file": "cursors/static/06_IBeam.cur",
+      "animated_file": "cursors/animated/06_IBeam.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 琥珀往返脉冲",
+      "hotspot_norm": [
+        0.49804,
+        0.62902
+      ],
+      "hotspot_32": [
+        15,
+        19
+      ],
+      "hotspot_64": [
+        31,
+        40
+      ],
+      "hotspot_128": [
+        63,
+        80
+      ],
+      "static_bytes": 79456,
+      "animated_bytes": 284072,
+      "css_fallback": "text"
+    },
+    {
+      "id": "07_NWPen",
+      "reg_key": "NWPen",
+      "cn_label": "手写输入",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/07_NWPen.cur",
+      "static_file": "cursors/static/07_NWPen.cur",
+      "animated_file": "cursors/animated/07_NWPen.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 笔尖轻摇落墨",
+      "hotspot_norm": [
+        0.0732,
+        0.9268
+      ],
+      "hotspot_32": [
+        2,
+        29
+      ],
+      "hotspot_64": [
+        5,
+        58
+      ],
+      "hotspot_128": [
+        9,
+        118
+      ],
+      "static_bytes": 86220,
+      "animated_bytes": 454732,
+      "css_fallback": "crosshair"
+    },
+    {
+      "id": "08_No",
+      "reg_key": "No",
+      "cn_label": "不可用",
+      "default_animated": true,
+      "is_ani": true,
+      "file": "cursors/animated/08_No.ani",
+      "static_file": "cursors/static/08_No.cur",
+      "animated_file": "cursors/animated/08_No.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 摇头摆摆",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 98141,
+      "animated_bytes": 752108,
+      "css_fallback": "not-allowed"
+    },
+    {
+      "id": "09_SizeNS",
+      "reg_key": "SizeNS",
+      "cn_label": "垂直缩放",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/09_SizeNS.cur",
+      "static_file": "cursors/static/09_SizeNS.cur",
+      "animated_file": "cursors/animated/09_SizeNS.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 纵向弹性呼吸",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 79296,
+      "animated_bytes": 274534,
+      "css_fallback": "ns-resize"
+    },
+    {
+      "id": "10_SizeWE",
+      "reg_key": "SizeWE",
+      "cn_label": "水平缩放",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/10_SizeWE.cur",
+      "static_file": "cursors/static/10_SizeWE.cur",
+      "animated_file": "cursors/animated/10_SizeWE.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 横向弹性呼吸",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 78869,
+      "animated_bytes": 256026,
+      "css_fallback": "ew-resize"
+    },
+    {
+      "id": "11_SizeNWSE",
+      "reg_key": "SizeNWSE",
+      "cn_label": "对角缩放 1",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/11_SizeNWSE.cur",
+      "static_file": "cursors/static/11_SizeNWSE.cur",
+      "animated_file": "cursors/animated/11_SizeNWSE.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 斜向弹性呼吸",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 84709,
+      "animated_bytes": 408278,
+      "css_fallback": "nwse-resize"
+    },
+    {
+      "id": "12_SizeNESW",
+      "reg_key": "SizeNESW",
+      "cn_label": "对角缩放 2",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/12_SizeNESW.cur",
+      "static_file": "cursors/static/12_SizeNESW.cur",
+      "animated_file": "cursors/animated/12_SizeNESW.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 斜向弹性呼吸",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 84601,
+      "animated_bytes": 405886,
+      "css_fallback": "nesw-resize"
+    },
+    {
+      "id": "13_SizeAll",
+      "reg_key": "SizeAll",
+      "cn_label": "四向移动",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/13_SizeAll.cur",
+      "static_file": "cursors/static/13_SizeAll.cur",
+      "animated_file": "cursors/animated/13_SizeAll.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 四向罗盘流光",
+      "hotspot_norm": [
+        0.5,
+        0.5
+      ],
+      "hotspot_32": [
+        16,
+        16
+      ],
+      "hotspot_64": [
+        32,
+        32
+      ],
+      "hotspot_128": [
+        64,
+        64
+      ],
+      "static_bytes": 85755,
+      "animated_bytes": 451192,
+      "css_fallback": "move"
+    },
+    {
+      "id": "14_UpArrow",
+      "reg_key": "UpArrow",
+      "cn_label": "候选选择",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/14_UpArrow.cur",
+      "static_file": "cursors/static/14_UpArrow.cur",
+      "animated_file": "cursors/animated/14_UpArrow.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 上浮流光微动",
+      "hotspot_norm": [
+        0.42941,
+        0.07843
+      ],
+      "hotspot_32": [
+        13,
+        2
+      ],
+      "hotspot_64": [
+        27,
+        5
+      ],
+      "hotspot_128": [
+        55,
+        10
+      ],
+      "static_bytes": 85624,
+      "animated_bytes": 441372,
+      "css_fallback": "n-resize"
+    },
+    {
+      "id": "15_Hand",
+      "reg_key": "Hand",
+      "cn_label": "链接选择",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/15_Hand.cur",
+      "static_file": "cursors/static/15_Hand.cur",
+      "animated_file": "cursors/animated/15_Hand.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 指尖星芒轻点",
+      "hotspot_norm": [
+        0.42549,
+        0.08235
+      ],
+      "hotspot_32": [
+        13,
+        3
+      ],
+      "hotspot_64": [
+        27,
+        5
+      ],
+      "hotspot_128": [
+        54,
+        10
+      ],
+      "static_bytes": 82461,
+      "animated_bytes": 368634,
+      "css_fallback": "pointer"
+    },
+    {
+      "id": "16_Pin",
+      "reg_key": "Pin",
+      "cn_label": "位置选择",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/16_Pin.cur",
+      "static_file": "cursors/static/16_Pin.cur",
+      "animated_file": "cursors/animated/16_Pin.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 图钉轻摆流光",
+      "hotspot_norm": [
+        0.49608,
+        0.94314
+      ],
+      "hotspot_32": [
+        15,
+        29
+      ],
+      "hotspot_64": [
+        31,
+        59
+      ],
+      "hotspot_128": [
+        63,
+        120
+      ],
+      "static_bytes": 93054,
+      "animated_bytes": 616652,
+      "css_fallback": "pointer"
+    },
+    {
+      "id": "17_Person",
+      "reg_key": "Person",
+      "cn_label": "人员选择",
+      "default_animated": false,
+      "is_ani": false,
+      "file": "cursors/static/17_Person.cur",
+      "static_file": "cursors/static/17_Person.cur",
+      "animated_file": "cursors/animated/17_Person.ani",
+      "frames": 16,
+      "jiffies": 4,
+      "ani_desc": "16帧 · 徽章星光呼吸",
+      "hotspot_norm": [
+        0.07955,
+        0.07507
+      ],
+      "hotspot_32": [
+        2,
+        2
+      ],
+      "hotspot_64": [
+        5,
+        5
+      ],
+      "hotspot_128": [
+        10,
+        10
+      ],
+      "static_bytes": 91348,
+      "animated_bytes": 585586,
+      "css_fallback": "pointer"
+    }
+  ]
+}
