@@ -1,0 +1,31 @@
+/* CursorForge Web CSS Pack — 克劳德 · Pure Pointer Mode (Character OFF) */
+.cf-claude-pure, .cf-claude-pure * { cursor: url('./png64_pure/01_Normal.png') 4 4, default; }
+.cf-claude-pure a, .cf-claude-pure button, .cf-claude-pure [role='button'] { cursor: url('./png64/15_Hand.png') 27 5, pointer !important; }
+.cf-claude-pure input[type='text'], .cf-claude-pure textarea { cursor: url('./png64_pure/06_IBeam.png') 32 32, text !important; }
+.cf-claude-pure [disabled], .cf-claude-pure .disabled { cursor: url('./png64_pure/08_No.png') 32 32, not-allowed !important; }
+.cf-claude-pure .cf-wait { cursor: url('./png64_pure/04_Wait.png') 32 32, wait !important; }
+.cf-claude-pure .cf-help { cursor: url('./png64_pure/02_Help.png') 4 4, help !important; }
+.cf-claude-pure .cf-progress { cursor: url('./png64_pure/03_AppStarting.png') 4 4, progress !important; }
+.cf-claude-pure .cf-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-claude-pure .cf-move { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-claude-pure .cf-ns { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-claude-pure .cf-ew { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-claude-pure .cf-nwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-claude-pure .cf-nesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-claude-pure-arrow { cursor: url('./png64_pure/01_Normal.png') 4 4, default !important; }
+.cf-claude-pure-help { cursor: url('./png64_pure/02_Help.png') 4 4, help !important; }
+.cf-claude-pure-appstarting { cursor: url('./png64_pure/03_AppStarting.png') 4 4, progress !important; }
+.cf-claude-pure-wait { cursor: url('./png64_pure/04_Wait.png') 32 32, wait !important; }
+.cf-claude-pure-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-claude-pure-ibeam { cursor: url('./png64_pure/06_IBeam.png') 32 32, text !important; }
+.cf-claude-pure-nwpen { cursor: url('./png64_pure/07_NWPen.png') 4 59, crosshair !important; }
+.cf-claude-pure-no { cursor: url('./png64_pure/08_No.png') 32 32, not-allowed !important; }
+.cf-claude-pure-sizens { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-claude-pure-sizewe { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-claude-pure-sizenwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-claude-pure-sizenesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-claude-pure-sizeall { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-claude-pure-uparrow { cursor: url('./png64_pure/14_UpArrow.png') 31 5, n-resize !important; }
+.cf-claude-pure-hand { cursor: url('./png64/15_Hand.png') 27 5, pointer !important; }
+.cf-claude-pure-pin { cursor: url('./png64_pure/16_Pin.png') 31 59, pointer !important; }
+.cf-claude-pure-person { cursor: url('./png64_pure/17_Person.png') 4 4, pointer !important; }

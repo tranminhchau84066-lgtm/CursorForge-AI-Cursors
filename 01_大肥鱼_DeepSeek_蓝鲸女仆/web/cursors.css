@@ -1,4 +1,4 @@
-/* CursorForge Web CSS Pack — 大肥鱼 (DEEPSEEK BLUE WHALE MAID CURSOR COLLECTION) */
+/* CursorForge Web CSS Pack — 大肥鱼 · Character Mode (Character ON) */
 .cf-deepseek, .cf-deepseek * { cursor: url('./png64/01_Normal.png') 4 4, default; }
 .cf-deepseek a, .cf-deepseek button, .cf-deepseek [role='button'] { cursor: url('./png64/15_Hand.png') 25 4, pointer !important; }
 .cf-deepseek input[type='text'], .cf-deepseek textarea { cursor: url('./png64/06_IBeam.png') 31 40, text !important; }

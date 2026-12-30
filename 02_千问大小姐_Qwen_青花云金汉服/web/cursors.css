@@ -1,4 +1,4 @@
-/* CursorForge Web CSS Pack — 千问大小姐 (QWEN PORCELAIN HANFU CURSOR COLLECTION) */
+/* CursorForge Web CSS Pack — 千问大小姐 · Character Mode (Character ON) */
 .cf-qwen, .cf-qwen * { cursor: url('./png64/01_Normal.png') 3 4, default; }
 .cf-qwen a, .cf-qwen button, .cf-qwen [role='button'] { cursor: url('./png64/15_Hand.png') 18 4, pointer !important; }
 .cf-qwen input[type='text'], .cf-qwen textarea { cursor: url('./png64/06_IBeam.png') 31 40, text !important; }

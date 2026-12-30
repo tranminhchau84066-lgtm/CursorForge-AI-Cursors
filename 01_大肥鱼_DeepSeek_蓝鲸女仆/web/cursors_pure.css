@@ -1,0 +1,31 @@
+/* CursorForge Web CSS Pack — 大肥鱼 · Pure Pointer Mode (Character OFF) */
+.cf-deepseek-pure, .cf-deepseek-pure * { cursor: url('./png64_pure/01_Normal.png') 4 4, default; }
+.cf-deepseek-pure a, .cf-deepseek-pure button, .cf-deepseek-pure [role='button'] { cursor: url('./png64/15_Hand.png') 25 4, pointer !important; }
+.cf-deepseek-pure input[type='text'], .cf-deepseek-pure textarea { cursor: url('./png64_pure/06_IBeam.png') 32 32, text !important; }
+.cf-deepseek-pure [disabled], .cf-deepseek-pure .disabled { cursor: url('./png64_pure/08_No.png') 32 32, not-allowed !important; }
+.cf-deepseek-pure .cf-wait { cursor: url('./png64_pure/04_Wait.png') 32 32, wait !important; }
+.cf-deepseek-pure .cf-help { cursor: url('./png64_pure/02_Help.png') 4 4, help !important; }
+.cf-deepseek-pure .cf-progress { cursor: url('./png64_pure/03_AppStarting.png') 4 4, progress !important; }
+.cf-deepseek-pure .cf-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-deepseek-pure .cf-move { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-deepseek-pure .cf-ns { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-deepseek-pure .cf-ew { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-deepseek-pure .cf-nwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-deepseek-pure .cf-nesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-deepseek-pure-arrow { cursor: url('./png64_pure/01_Normal.png') 4 4, default !important; }
+.cf-deepseek-pure-help { cursor: url('./png64_pure/02_Help.png') 4 4, help !important; }
+.cf-deepseek-pure-appstarting { cursor: url('./png64_pure/03_AppStarting.png') 4 4, progress !important; }
+.cf-deepseek-pure-wait { cursor: url('./png64_pure/04_Wait.png') 32 32, wait !important; }
+.cf-deepseek-pure-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-deepseek-pure-ibeam { cursor: url('./png64_pure/06_IBeam.png') 32 32, text !important; }
+.cf-deepseek-pure-nwpen { cursor: url('./png64_pure/07_NWPen.png') 3 59, crosshair !important; }
+.cf-deepseek-pure-no { cursor: url('./png64_pure/08_No.png') 32 32, not-allowed !important; }
+.cf-deepseek-pure-sizens { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-deepseek-pure-sizewe { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-deepseek-pure-sizenwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-deepseek-pure-sizenesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-deepseek-pure-sizeall { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-deepseek-pure-uparrow { cursor: url('./png64_pure/14_UpArrow.png') 31 4, n-resize !important; }
+.cf-deepseek-pure-hand { cursor: url('./png64/15_Hand.png') 25 4, pointer !important; }
+.cf-deepseek-pure-pin { cursor: url('./png64_pure/16_Pin.png') 31 59, pointer !important; }
+.cf-deepseek-pure-person { cursor: url('./png64_pure/17_Person.png') 4 4, pointer !important; }

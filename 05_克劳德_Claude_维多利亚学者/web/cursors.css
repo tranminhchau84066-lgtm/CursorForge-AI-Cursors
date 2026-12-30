@@ -1,4 +1,4 @@
-/* CursorForge Web CSS Pack — 克劳德 (CLAUDE SCHOLAR CURSOR COLLECTION) */
+/* CursorForge Web CSS Pack — 克劳德 · Character Mode (Character ON) */
 .cf-claude, .cf-claude * { cursor: url('./png64/01_Normal.png') 4 3, default; }
 .cf-claude a, .cf-claude button, .cf-claude [role='button'] { cursor: url('./png64/15_Hand.png') 27 5, pointer !important; }
 .cf-claude input[type='text'], .cf-claude textarea { cursor: url('./png64/06_IBeam.png') 31 40, text !important; }

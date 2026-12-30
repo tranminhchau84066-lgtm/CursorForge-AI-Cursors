@@ -1,0 +1,31 @@
+/* CursorForge Web CSS Pack — GPT · Pure Pointer Mode (Character OFF) */
+.cf-gpt-pure, .cf-gpt-pure * { cursor: url('./png64_pure/01_Normal.png') 4 4, default; }
+.cf-gpt-pure a, .cf-gpt-pure button, .cf-gpt-pure [role='button'] { cursor: url('./png64/15_Hand.png') 26 4, pointer !important; }
+.cf-gpt-pure input[type='text'], .cf-gpt-pure textarea { cursor: url('./png64_pure/06_IBeam.png') 32 32, text !important; }
+.cf-gpt-pure [disabled], .cf-gpt-pure .disabled { cursor: url('./png64_pure/08_No.png') 32 32, not-allowed !important; }
+.cf-gpt-pure .cf-wait { cursor: url('./png64_pure/04_Wait.png') 32 32, wait !important; }
+.cf-gpt-pure .cf-help { cursor: url('./png64_pure/02_Help.png') 4 4, help !important; }
+.cf-gpt-pure .cf-progress { cursor: url('./png64_pure/03_AppStarting.png') 4 4, progress !important; }
+.cf-gpt-pure .cf-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-gpt-pure .cf-move { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-gpt-pure .cf-ns { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-gpt-pure .cf-ew { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-gpt-pure .cf-nwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-gpt-pure .cf-nesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-gpt-pure-arrow { cursor: url('./png64_pure/01_Normal.png') 4 4, default !important; }
+.cf-gpt-pure-help { cursor: url('./png64_pure/02_Help.png') 4 4, help !important; }
+.cf-gpt-pure-appstarting { cursor: url('./png64_pure/03_AppStarting.png') 4 4, progress !important; }
+.cf-gpt-pure-wait { cursor: url('./png64_pure/04_Wait.png') 32 32, wait !important; }
+.cf-gpt-pure-crosshair { cursor: url('./png64/05_Crosshair.png') 32 32, crosshair !important; }
+.cf-gpt-pure-ibeam { cursor: url('./png64_pure/06_IBeam.png') 32 32, text !important; }
+.cf-gpt-pure-nwpen { cursor: url('./png64_pure/07_NWPen.png') 4 59, crosshair !important; }
+.cf-gpt-pure-no { cursor: url('./png64_pure/08_No.png') 32 32, not-allowed !important; }
+.cf-gpt-pure-sizens { cursor: url('./png64/09_SizeNS.png') 32 32, ns-resize !important; }
+.cf-gpt-pure-sizewe { cursor: url('./png64/10_SizeWE.png') 32 32, ew-resize !important; }
+.cf-gpt-pure-sizenwse { cursor: url('./png64/11_SizeNWSE.png') 32 32, nwse-resize !important; }
+.cf-gpt-pure-sizenesw { cursor: url('./png64/12_SizeNESW.png') 32 32, nesw-resize !important; }
+.cf-gpt-pure-sizeall { cursor: url('./png64/13_SizeAll.png') 32 32, move !important; }
+.cf-gpt-pure-uparrow { cursor: url('./png64_pure/14_UpArrow.png') 31 5, n-resize !important; }
+.cf-gpt-pure-hand { cursor: url('./png64/15_Hand.png') 26 4, pointer !important; }
+.cf-gpt-pure-pin { cursor: url('./png64_pure/16_Pin.png') 31 59, pointer !important; }
+.cf-gpt-pure-person { cursor: url('./png64_pure/17_Person.png') 4 4, pointer !important; }

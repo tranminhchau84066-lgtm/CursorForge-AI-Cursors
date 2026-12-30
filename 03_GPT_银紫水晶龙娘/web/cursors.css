@@ -1,4 +1,4 @@
-/* CursorForge Web CSS Pack — GPT (SILVER CRYSTAL DRAGON CURSOR COLLECTION) */
+/* CursorForge Web CSS Pack — GPT · Character Mode (Character ON) */
 .cf-gpt, .cf-gpt * { cursor: url('./png64/01_Normal.png') 3 3, default; }
 .cf-gpt a, .cf-gpt button, .cf-gpt [role='button'] { cursor: url('./png64/15_Hand.png') 26 4, pointer !important; }
 .cf-gpt input[type='text'], .cf-gpt textarea { cursor: url('./png64/06_IBeam.png') 32 39, text !important; }

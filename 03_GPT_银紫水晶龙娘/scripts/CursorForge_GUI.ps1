@@ -1,11 +1,13 @@
 ﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  CursorForge AI Visual Control Center (Zero-EXE Native Windows WPF GUI)
+  CursorForge AI Visual Control Center v3.0 (Zero-EXE Native Windows WPF GUI)
+  - Prominent One-Click Character Image Toggle:
+      * [一键开启人物图像] vs [一键关闭人物图像（纯净指针）]
+      * Live-switches all 17 preview thumbnails AND applies immediately to Windows (preserving theme, size & static/animated settings!)
   - Switch between all 5 AI themes (or standalone single-suite mode automatically)
   - Real-time Cursor Size slider (32px - 128px) with quick presets + live apply
   - Individual per-slot Static (.cur) / Animated (.ani) toggle for ALL 17 cursor states
-  - One-click presets: Video Default (4 ANI + 13 CUR), All Animated (17 ANI), All Static (17 CUR)
   - Permanent Snapshot Restore (restores both original cursors and original cursor size)
 #>
 
@@ -27,11 +29,9 @@ Add-Type -AssemblyName PresentationFramework
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName WindowsBase
 
-# Dot-source the shared backend engine
 $ManagerScript = Join-Path $PSScriptRoot "CursorForge_Manager.ps1"
 . $ManagerScript
 
-# Discover available suites (works both in 5-in-1 root folder AND in standalone single-character folder!)
 function Discover-Suites {
     $found = @()
     $parentDir = Split-Path -Parent $PSScriptRoot
@@ -42,14 +42,12 @@ function Discover-Suites {
         return ,$found
     }
 
-    # Check if parent folder itself IS a single standalone suite
     if (Test-Path (Join-Path $parentDir "manifest.json")) {
         $m = Get-Content -LiteralPath (Join-Path $parentDir "manifest.json") -Raw -Encoding UTF8 | ConvertFrom-Json
         $found += @{ Dir = $parentDir; Manifest = $m }
         return ,$found
     }
 
-    # Otherwise discover all suites under 5-in-1 root via suites_index.json or subfolder scan
     $idxPath = Join-Path $parentDir "suites_index.json"
     if (Test-Path $idxPath) {
         $idx = Get-Content -LiteralPath $idxPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -80,7 +78,6 @@ if ($DiscoveredSuites.Count -eq 0) {
     exit 1
 }
 
-# Helper to convert hex color string to WPF SolidColorBrush
 function New-Brush([string]$hex) {
     $conv = New-Object System.Windows.Media.BrushConverter
     return $conv.ConvertFromString($hex)
@@ -102,12 +99,11 @@ function Load-BitmapSafe([string]$imgPath) {
     }
 }
 
-# Build clean dark-gold XAML window
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="CursorForge AI 光标控制中心（大小调节 · 17项动静独立配置 · 零EXE）"
-        Width="960" Height="700" MinWidth="780" MinHeight="560"
+        Title="CursorForge AI 光标控制中心 v3.0（人物图像一键开关 · 调大小 · 17项动静独立配置）"
+        Width="990" Height="760" MinWidth="820" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         Background="#0D1426" Foreground="#F1F5F9"
         FontFamily="Microsoft YaHei UI, Segoe UI">
@@ -146,10 +142,17 @@ function Load-BitmapSafe([string]$imgPath) {
       <Setter Property="BorderBrush" Value="#F2DC9F"/>
       <Setter Property="FontWeight" Value="Bold"/>
     </Style>
+    <Style x:Key="PureActiveBtn" TargetType="Button" BasedOn="{StaticResource PillBtn}">
+      <Setter Property="Background" Value="#38BDF8"/>
+      <Setter Property="Foreground" Value="#081426"/>
+      <Setter Property="BorderBrush" Value="#93E2FF"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
   </Window.Resources>
 
-  <Grid Margin="18,16,18,14">
+  <Grid Margin="18,14,18,14">
     <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
@@ -158,31 +161,55 @@ function Load-BitmapSafe([string]$imgPath) {
     </Grid.RowDefinitions>
 
     <!-- Row 0: Header & Suite Switcher Tabs -->
-    <Border Grid.Row="0" Background="#131E38" BorderBrush="#2C3E66" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,12">
+    <Border Grid.Row="0" Background="#131E38" BorderBrush="#2C3E66" BorderThickness="1" CornerRadius="12" Padding="14,11" Margin="0,0,0,10">
       <Grid>
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
-          <TextBlock x:Name="TxtHeaderTitle" Text="CursorForge AI 光标控制中心" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
-          <TextBlock x:Name="TxtHeaderSub" Text="零 EXE 免管理员 · 永久快照保护 · 32–128px 多 DPI" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
+          <TextBlock x:Name="TxtHeaderTitle" Text="CursorForge AI 光标控制中心 v3.0" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+          <TextBlock x:Name="TxtHeaderSub" Text="新增人物图像一键开关 · 零 EXE 免管理员 · 永久快照保护" FontSize="11.5" Foreground="#94A3B8" Margin="0,2,0,0"/>
         </StackPanel>
         <WrapPanel x:Name="SuiteTabsPanel" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
       </Grid>
     </Border>
 
-    <!-- Row 1: Cursor Size Control Panel -->
-    <Border Grid.Row="1" Background="#131E38" BorderBrush="#2C3E66" BorderThickness="1" CornerRadius="12" Padding="14,11" Margin="0,0,0,12">
+    <!-- Row 1: Character Image Display Switch (NEW v3.0 Highlight Card!) -->
+    <Border x:Name="CharSwitchCard" Grid.Row="1" Background="#152342" BorderBrush="#B8974F" BorderThickness="1.2" CornerRadius="12" Padding="14,11" Margin="0,0,0,10">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,14,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="人物图像显示开关" FontSize="14.5" FontWeight="Bold" Foreground="#E2C37B" VerticalAlignment="Center"/>
+            <Border x:Name="CharStatePill" Background="#243760" BorderBrush="#E2C37B" BorderThickness="1" CornerRadius="10" Padding="9,2" Margin="10,0,0,0">
+              <TextBlock x:Name="TxtCharStateBadge" Text="当前：已开启人物图像" FontSize="11.5" FontWeight="Bold" Foreground="#FDE68A"/>
+            </Border>
+          </StackPanel>
+          <TextBlock x:Name="TxtCharHint" Text="点击右侧按钮可 1 秒切换全套光标：关闭后保留同画风纯净版指针（共 17 枚），不改变当前大小与动静设置。"
+                     FontSize="11.5" Foreground="#9EB0D0" Margin="0,4,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="BtnCharOn" Content="一键开启人物图像" Style="{StaticResource GoldBtn}" Padding="15,8" FontSize="13"/>
+          <Button x:Name="BtnCharOff" Content="一键关闭人物图像（纯净指针版）" Style="{StaticResource PillBtn}" Padding="15,8" FontSize="13" Margin="0"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Row 2: Cursor Size Control Panel -->
+    <Border Grid.Row="2" Background="#131E38" BorderBrush="#2C3E66" BorderThickness="1" CornerRadius="12" Padding="14,10" Margin="0,0,0,10">
       <Grid>
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto"/>
           <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DockPanel Grid.Row="0" Margin="0,0,0,8">
-          <TextBlock Text="光标大小实时调节" FontSize="14" FontWeight="Bold" Foreground="#E2C37B" VerticalAlignment="Center"/>
-          <TextBlock x:Name="TxtSizeBadge" Text="当前：32 px（默认精巧）" FontSize="13" FontWeight="SemiBold" Foreground="#38BDF8" Margin="14,0,0,0" VerticalAlignment="Center"/>
-          <Button x:Name="BtnApplySizeOnly" Content="立即仅应用大小" Style="{StaticResource PillBtn}" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="0"/>
+        <DockPanel Grid.Row="0" Margin="0,0,0,7">
+          <TextBlock Text="光标大小实时调节" FontSize="13.5" FontWeight="Bold" Foreground="#E2C37B" VerticalAlignment="Center"/>
+          <TextBlock x:Name="TxtSizeBadge" Text="当前：32 px（默认精巧）" FontSize="12.5" FontWeight="SemiBold" Foreground="#38BDF8" Margin="14,0,0,0" VerticalAlignment="Center"/>
+          <Button x:Name="BtnApplySizeOnly" Content="立即仅应用大小" Style="{StaticResource PillBtn}" Padding="10,4" FontSize="12" DockPanel.Dock="Right" HorizontalAlignment="Right" Margin="0"/>
         </DockPanel>
         <Grid Grid.Row="1">
           <Grid.ColumnDefinitions>
@@ -196,44 +223,44 @@ function Load-BitmapSafe([string]$imgPath) {
       </Grid>
     </Border>
 
-    <!-- Row 2: Per-Slot Mode Toolbar -->
-    <DockPanel Grid.Row="2" Margin="2,0,2,8">
+    <!-- Row 3: Per-Slot Mode Toolbar -->
+    <DockPanel Grid.Row="3" Margin="2,0,2,7">
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-        <TextBlock Text="17 枚光标状态 · 逐项配置动态 / 静态" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
-        <TextBlock x:Name="TxtModeSummary" Text="（当前：4 枚动态 ANI · 13 枚静态 CUR）" FontSize="12.5" Foreground="#E2C37B" Margin="10,1,0,0" VerticalAlignment="Center"/>
+        <TextBlock Text="17 枚光标状态 · 逐项配置动态 / 静态" FontSize="13.5" FontWeight="Bold" Foreground="#F8FAFC"/>
+        <TextBlock x:Name="TxtModeSummary" Text="（当前：4 枚动态 ANI · 13 枚静态 CUR）" FontSize="12" Foreground="#E2C37B" Margin="10,1,0,0" VerticalAlignment="Center"/>
       </StackPanel>
       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
-        <Button x:Name="BtnPresetDefault" Content="视频默认 (4动13静)" Style="{StaticResource PillBtn}" Padding="10,4" FontSize="12"/>
-        <Button x:Name="BtnPresetAllAnim" Content="全部动态 (17动)" Style="{StaticResource PillBtn}" Padding="10,4" FontSize="12"/>
-        <Button x:Name="BtnPresetAllStatic" Content="全部静态 (17静)" Style="{StaticResource PillBtn}" Padding="10,4" FontSize="12" Margin="0"/>
+        <Button x:Name="BtnPresetDefault" Content="视频默认 (4动13静)" Style="{StaticResource PillBtn}" Padding="10,4" FontSize="11.5"/>
+        <Button x:Name="BtnPresetAllAnim" Content="全部动态 (17动)" Style="{StaticResource PillBtn}" Padding="10,4" FontSize="11.5"/>
+        <Button x:Name="BtnPresetAllStatic" Content="全部静态 (17静)" Style="{StaticResource PillBtn}" Padding="10,4" FontSize="11.5" Margin="0"/>
       </StackPanel>
     </DockPanel>
 
-    <!-- Row 3: Scrollable 2-Column Grid of All 17 Cursor States -->
-    <Border Grid.Row="3" Background="#0F182E" BorderBrush="#233356" BorderThickness="1" CornerRadius="12" Padding="8">
+    <!-- Row 4: Scrollable 2-Column Grid of All 17 Cursor States -->
+    <Border Grid.Row="4" Background="#0F182E" BorderBrush="#233356" BorderThickness="1" CornerRadius="12" Padding="8">
       <ScrollViewer VerticalScrollBarVisibility="Auto">
         <UniformGrid x:Name="SlotsGrid" Columns="2" Margin="2"/>
       </ScrollViewer>
     </Border>
 
-    <!-- Row 4: Bottom Action Bar + Status Line -->
-    <Grid Grid.Row="4" Margin="0,12,0,0">
+    <!-- Row 5: Bottom Action Bar + Status Line -->
+    <Grid Grid.Row="5" Margin="0,11,0,0">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
       <DockPanel Grid.Row="0">
         <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
-          <Button x:Name="BtnRestoreSnap" Content="一键还原原始光标与大小" Style="{StaticResource PillBtn}" Padding="13,9"/>
-          <Button x:Name="BtnResetWin" Content="恢复系统默认" Style="{StaticResource PillBtn}" Padding="12,9"/>
-          <Button x:Name="BtnOpenStudio" Content="离线 8× 热点工坊" Style="{StaticResource PillBtn}" Padding="12,9"/>
+          <Button x:Name="BtnRestoreSnap" Content="一键还原原始光标与大小" Style="{StaticResource PillBtn}" Padding="12,8"/>
+          <Button x:Name="BtnResetWin" Content="恢复系统默认" Style="{StaticResource PillBtn}" Padding="11,8"/>
+          <Button x:Name="BtnOpenStudio" Content="离线 8× 热点工坊" Style="{StaticResource PillBtn}" Padding="11,8"/>
         </StackPanel>
-        <Button x:Name="BtnApplyAll" Content="立即应用当前主题、大小与动静配置（1秒生效）"
+        <Button x:Name="BtnApplyAll" Content="立即应用当前主题、人物开关与动静配置（1秒生效）"
                 Style="{StaticResource GoldBtn}" DockPanel.Dock="Right" HorizontalAlignment="Right"
-                Padding="20,9" FontSize="14" Margin="0"/>
+                Padding="18,8" FontSize="13.5" Margin="0"/>
       </DockPanel>
-      <TextBlock x:Name="TxtStatus" Grid.Row="1" Text="就绪：你可以自由拖动滑块调大小、逐项点击切换动态/静态，然后点击右下角金色按钮立即生效。"
-                 FontSize="12" Foreground="#94A3B8" Margin="2,8,2,0" TextTrimming="CharacterEllipsis"/>
+      <TextBlock x:Name="TxtStatus" Grid.Row="1" Text="就绪：你可以一键开关人物图像、实时调节大小、逐项指定动态/静态，随时一键还原。"
+                 FontSize="12" Foreground="#94A3B8" Margin="2,7,2,0" TextTrimming="CharacterEllipsis"/>
     </Grid>
   </Grid>
 </Window>
@@ -242,30 +269,36 @@ function Load-BitmapSafe([string]$imgPath) {
 $reader = New-Object System.Xml.XmlNodeReader $xaml
 $window = [Windows.Markup.XamlReader]::Load($reader)
 
-$TxtHeaderTitle   = $window.FindName("TxtHeaderTitle")
-$TxtHeaderSub     = $window.FindName("TxtHeaderSub")
-$SuiteTabsPanel   = $window.FindName("SuiteTabsPanel")
-$TxtSizeBadge     = $window.FindName("TxtSizeBadge")
-$SliderSize       = $window.FindName("SliderSize")
-$SizePresetPanel  = $window.FindName("SizePresetPanel")
-$BtnApplySizeOnly = $window.FindName("BtnApplySizeOnly")
-$TxtModeSummary   = $window.FindName("TxtModeSummary")
-$BtnPresetDefault = $window.FindName("BtnPresetDefault")
-$BtnPresetAllAnim = $window.FindName("BtnPresetAllAnim")
+$TxtHeaderTitle     = $window.FindName("TxtHeaderTitle")
+$TxtHeaderSub       = $window.FindName("TxtHeaderSub")
+$SuiteTabsPanel     = $window.FindName("SuiteTabsPanel")
+$CharSwitchCard     = $window.FindName("CharSwitchCard")
+$CharStatePill      = $window.FindName("CharStatePill")
+$TxtCharStateBadge  = $window.FindName("TxtCharStateBadge")
+$TxtCharHint        = $window.FindName("TxtCharHint")
+$BtnCharOn          = $window.FindName("BtnCharOn")
+$BtnCharOff         = $window.FindName("BtnCharOff")
+$TxtSizeBadge       = $window.FindName("TxtSizeBadge")
+$SliderSize         = $window.FindName("SliderSize")
+$SizePresetPanel    = $window.FindName("SizePresetPanel")
+$BtnApplySizeOnly   = $window.FindName("BtnApplySizeOnly")
+$TxtModeSummary     = $window.FindName("TxtModeSummary")
+$BtnPresetDefault   = $window.FindName("BtnPresetDefault")
+$BtnPresetAllAnim   = $window.FindName("BtnPresetAllAnim")
 $BtnPresetAllStatic = $window.FindName("BtnPresetAllStatic")
-$SlotsGrid        = $window.FindName("SlotsGrid")
-$BtnRestoreSnap   = $window.FindName("BtnRestoreSnap")
-$BtnResetWin      = $window.FindName("BtnResetWin")
-$BtnOpenStudio    = $window.FindName("BtnOpenStudio")
-$BtnApplyAll      = $window.FindName("BtnApplyAll")
-$TxtStatus        = $window.FindName("TxtStatus")
+$SlotsGrid          = $window.FindName("SlotsGrid")
+$BtnRestoreSnap     = $window.FindName("BtnRestoreSnap")
+$BtnResetWin        = $window.FindName("BtnResetWin")
+$BtnOpenStudio      = $window.FindName("BtnOpenStudio")
+$BtnApplyAll        = $window.FindName("BtnApplyAll")
+$TxtStatus          = $window.FindName("TxtStatus")
 
 # App state
 $script:SelectedSuiteIndex = 0
-$script:SuiteSlotModes = @{}   # slug -> hashtable(regKey -> "animated"|"static")
-$script:SlotToggleButtons = @{} # regKey -> Button
+$script:ShowCharacterState = Get-SavedShowCharacter
+$script:SuiteSlotModes = @{}
+$script:SlotToggleButtons = @{}
 
-# Initialize per-suite slot modes from saved user preferences (or video defaults)
 $savedPrefs = Load-UserPreferences
 for ($i = 0; $i -lt $DiscoveredSuites.Count; $i++) {
     $sl = [string]$DiscoveredSuites[$i].Manifest.slug
@@ -275,7 +308,6 @@ for ($i = 0; $i -lt $DiscoveredSuites.Count; $i++) {
     }
 }
 
-# Initialize slider to current real system cursor size
 $initPx = Get-CurrentCursorSizePx
 if ($initPx -lt 32) { $initPx = 32 }
 if ($initPx -gt 128) { $initPx = 128 }
@@ -292,6 +324,26 @@ function Format-SizeLabel([int]$px) {
 }
 $TxtSizeBadge.Text = Format-SizeLabel ([int]$SliderSize.Value)
 
+function Update-CharacterSwitchUI {
+    if ($script:ShowCharacterState) {
+        $BtnCharOn.Style  = $window.Resources["GoldBtn"]
+        $BtnCharOff.Style = $window.Resources["PillBtn"]
+        $CharSwitchCard.BorderBrush = New-Brush "#B8974F"
+        $CharStatePill.BorderBrush  = New-Brush "#E2C37B"
+        $TxtCharStateBadge.Text       = "当前：已开启人物图像（含 10 枚 Q 版角色）"
+        $TxtCharStateBadge.Foreground = New-Brush "#FDE68A"
+        $TxtCharHint.Text = "正在显示 Q 版人物装饰光标。点右侧「一键关闭人物图像」可立即切为同画风纯净指针版。"
+    } else {
+        $BtnCharOn.Style  = $window.Resources["PillBtn"]
+        $BtnCharOff.Style = $window.Resources["PureActiveBtn"]
+        $CharSwitchCard.BorderBrush = New-Brush "#38BDF8"
+        $CharStatePill.BorderBrush  = New-Brush "#38BDF8"
+        $TxtCharStateBadge.Text       = "当前：已关闭人物图像（纯净指针版 · 17 枚）"
+        $TxtCharStateBadge.Foreground = New-Brush "#7DD3FC"
+        $TxtCharHint.Text = "已关闭人物图像，完整保留同画风纯净版指针与原有功能光标。点「一键开启人物图像」随时切回。"
+    }
+}
+
 function Update-ModeSummary {
     $suite = $DiscoveredSuites[$script:SelectedSuiteIndex]
     $slug  = [string]$suite.Manifest.slug
@@ -300,7 +352,8 @@ function Update-ModeSummary {
     foreach ($s in $All17Slots) {
         if ($modes[$s.Reg] -eq "animated") { $aCnt++ } else { $sCnt++ }
     }
-    $TxtModeSummary.Text = "（当前：动态 $aCnt 枚 · 静态 $sCnt 枚）"
+    $vLabel = if ($script:ShowCharacterState) { "含人物版" } else { "纯净指针版" }
+    $TxtModeSummary.Text = "（$vLabel · 动态 $aCnt 枚 · 静态 $sCnt 枚）"
 }
 
 function Style-ToggleButton($btn, [bool]$isAnim) {
@@ -344,9 +397,11 @@ function Render-SlotsGrid {
     $m     = $suite.Manifest
     $slug  = [string]$m.slug
     $modes = $script:SuiteSlotModes[$slug]
+    $showC = $script:ShowCharacterState
 
-    $TxtHeaderTitle.Text = "CursorForge · $($m.cn_name)"
-    $TxtHeaderSub.Text   = "$($m.en_subtitle)  |  零 EXE 免管理员 · 调大小 & 17 项动静独立配置"
+    $modeTag = if ($showC) { "含人物版" } else { "纯净指针版" }
+    $TxtHeaderTitle.Text = "CursorForge · $($m.cn_name)（$modeTag）"
+    $TxtHeaderSub.Text   = "$($m.en_subtitle)  |  人物开关 · 调大小 & 17 项动静独立配置"
 
     $slotInfoByReg = @{}
     foreach ($ms in $m.slots) { $slotInfoByReg[[string]$ms.reg_key] = $ms }
@@ -355,7 +410,13 @@ function Render-SlotsGrid {
         $regKey = $s.Reg
         $isAnim = ($modes[$regKey] -eq "animated")
         $ms = $slotInfoByReg[$regKey]
-        $aniDesc = if ($ms -and $ms.ani_desc) { [string]$ms.ani_desc } else { "多帧物理动效" }
+        $aniDesc = if (-not $showC -and $ms -and ($ms.PSObject.Properties.Name -contains "pure_ani_desc") -and $ms.pure_ani_desc) {
+            [string]$ms.pure_ani_desc
+        } elseif ($ms -and $ms.ani_desc) {
+            [string]$ms.ani_desc
+        } else {
+            "多帧物理动效"
+        }
 
         $card = New-Object System.Windows.Controls.Border
         $card.Background = New-Brush "#162340"
@@ -371,13 +432,20 @@ function Render-SlotsGrid {
         $c2 = New-Object System.Windows.Controls.ColumnDefinition; $c2.Width = [System.Windows.GridLength]::Auto
         $g.ColumnDefinitions.Add($c0); $g.ColumnDefinitions.Add($c1); $g.ColumnDefinitions.Add($c2)
 
-        # Icon preview box
+        # Icon preview box (auto-switches between png64 and png64_pure!)
         $iconBorder = New-Object System.Windows.Controls.Border
         $iconBorder.Width = 42; $iconBorder.Height = 42
         $iconBorder.CornerRadius = New-Object System.Windows.CornerRadius(8)
         $iconBorder.Background = New-Brush "#0D1529"
         $iconBorder.Margin = New-Object System.Windows.Thickness(0, 0, 10, 0)
-        $imgPath = Join-Path (Join-Path (Join-Path $sDir "web") "png64") ($s.Id + ".png")
+        $imgPath = $null
+        if (-not $showC -and $s.HasChar) {
+            $candPureImg = Join-Path (Join-Path (Join-Path $sDir "web") "png64_pure") ($s.Id + ".png")
+            if (Test-Path -LiteralPath $candPureImg) { $imgPath = $candPureImg }
+        }
+        if (-not $imgPath) {
+            $imgPath = Join-Path (Join-Path (Join-Path $sDir "web") "png64") ($s.Id + ".png")
+        }
         $bmp = Load-BitmapSafe $imgPath
         if ($bmp) {
             $img = New-Object System.Windows.Controls.Image
@@ -390,9 +458,10 @@ function Render-SlotsGrid {
         # Labels
         $sp = New-Object System.Windows.Controls.StackPanel
         $sp.VerticalAlignment = "Center"
+        $tagSuffix = if ($s.HasChar) { if ($showC) { "  [人物]" } else { "  [纯净]" } } else { "" }
         $t1 = New-Object System.Windows.Controls.TextBlock
-        $t1.Text = "$($s.Id.Substring(0,2)) $($s.CN)  ($regKey)"
-        $t1.FontSize = 13; $t1.FontWeight = "SemiBold"; $t1.Foreground = New-Brush "#F8FAFC"
+        $t1.Text = "$($s.Id.Substring(0,2)) $($s.CN)  ($regKey)$tagSuffix"
+        $t1.FontSize = 12.8; $t1.FontWeight = "SemiBold"; $t1.Foreground = New-Brush "#F8FAFC"
         $t2 = New-Object System.Windows.Controls.TextBlock
         $t2.Text = if ($isAnim) { "动态：$aniDesc" } else { "静态：32–128px 多 DPI 静态指针" }
         $t2.FontSize = 11; $t2.Foreground = if ($isAnim) { New-Brush "#E2C37B" } else { New-Brush "#94A3B8" }
@@ -405,7 +474,7 @@ function Render-SlotsGrid {
         $tbtn = New-Object System.Windows.Controls.Button
         $tbtn.Style = $window.Resources["PillBtn"]
         $tbtn.Margin = New-Object System.Windows.Thickness(8, 0, 0, 0)
-        $tbtn.Width = 86; $tbtn.Height = 30; $tbtn.FontSize = 12
+        $tbtn.Width = 84; $tbtn.Height = 30; $tbtn.FontSize = 12
         Style-ToggleButton $tbtn $isAnim
         $tbtn.Tag = @{ Reg = $regKey; Card = $card; SubText = $t2; AniDesc = $aniDesc }
         $tbtn.Add_Click({
@@ -430,6 +499,7 @@ function Render-SlotsGrid {
         [void]$SlotsGrid.Children.Add($card)
         $script:SlotToggleButtons[$regKey] = $tbtn
     }
+    Update-CharacterSwitchUI
     Update-ModeSummary
 }
 
@@ -437,6 +507,42 @@ function Render-SuiteView {
     Render-SuiteTabs
     Render-SlotsGrid
 }
+
+function Apply-CurrentConfigNow {
+    param([string]$ReasonLabel = "")
+    $suite = $DiscoveredSuites[$script:SelectedSuiteIndex]
+    $m     = $suite.Manifest
+    $slug  = [string]$m.slug
+    $px    = [int][Math]::Round($SliderSize.Value)
+    $modesJson = ($script:SuiteSlotModes[$slug] | ConvertTo-Json -Compress)
+    $showMode  = if ($script:ShowCharacterState) { "On" } else { "Off" }
+    try {
+        Install-Suite -TargetSuiteDir $suite.Dir -TargetSlug $slug -TargetDisplayName ([string]$m.cn_name) `
+            -PresetMode "Saved" -ModesJsonStr $modesJson -SizePx $px -ShowCharacterMode $showMode
+        $aCnt = ($script:SuiteSlotModes[$slug].Values | Where-Object { $_ -eq "animated" }).Count
+        $sCnt = 17 - $aCnt
+        $modeTxt = if ($script:ShowCharacterState) { "人物图像已开启" } else { "人物图像已关闭（纯净指针版）" }
+        $prefix = if ($ReasonLabel) { $ReasonLabel } else { "✓ 已秒切至【$($m.cn_name)】！" }
+        $TxtStatus.Text = "$prefix 当前：$modeTxt · 大小 ${px}px · 动态 ${aCnt} 枚 · 静态 ${sCnt} 枚"
+        $TxtStatus.Foreground = New-Brush "#4ADE80"
+    } catch {
+        $TxtStatus.Text = "应用失败：$($_.Exception.Message)"
+        $TxtStatus.Foreground = New-Brush "#F87171"
+    }
+}
+
+# Character Toggle One-Click Events (Update preview + apply instantly!)
+$BtnCharOn.Add_Click({
+    $script:ShowCharacterState = $true
+    Render-SlotsGrid
+    Apply-CurrentConfigNow -ReasonLabel "✓ 已一键开启人物图像！"
+})
+
+$BtnCharOff.Add_Click({
+    $script:ShowCharacterState = $false
+    Render-SlotsGrid
+    Apply-CurrentConfigNow -ReasonLabel "✓ 已一键关闭人物图像（已保留同画风纯净版指针）！"
+})
 
 # Build Size Quick-Preset Buttons
 $sizePresets = @(
@@ -472,7 +578,6 @@ foreach ($spItem in $sizePresets) {
     [void]$SizePresetPanel.Children.Add($b)
 }
 
-# Events
 $SliderSize.Add_ValueChanged({
     $px = [int][Math]::Round($SliderSize.Value)
     $TxtSizeBadge.Text = Format-SizeLabel $px
@@ -482,7 +587,7 @@ $BtnApplySizeOnly.Add_Click({
     $px = [int][Math]::Round($SliderSize.Value)
     try {
         Set-SystemCursorSize -SizePx $px
-        $TxtStatus.Text = "✓ 已立即将系统光标大小调整为 ${px}px（未改动当前主题方案）！"
+        $TxtStatus.Text = "✓ 已立即将系统光标大小调整为 ${px}px（未改动当前主题与人物开关）！"
         $TxtStatus.Foreground = New-Brush "#4ADE80"
     } catch {
         $TxtStatus.Text = "调整大小失败：$($_.Exception.Message)"
@@ -515,21 +620,7 @@ $BtnPresetAllStatic.Add_Click({
 })
 
 $BtnApplyAll.Add_Click({
-    $suite = $DiscoveredSuites[$script:SelectedSuiteIndex]
-    $m     = $suite.Manifest
-    $slug  = [string]$m.slug
-    $px    = [int][Math]::Round($SliderSize.Value)
-    $modesJson = ($script:SuiteSlotModes[$slug] | ConvertTo-Json -Compress)
-    try {
-        Install-Suite -TargetSuiteDir $suite.Dir -TargetSlug $slug -TargetDisplayName ([string]$m.cn_name) -PresetMode "Saved" -ModesJsonStr $modesJson -SizePx $px
-        $aCnt = ($script:SuiteSlotModes[$slug].Values | Where-Object { $_ -eq "animated" }).Count
-        $sCnt = 17 - $aCnt
-        $TxtStatus.Text = "✓ 已秒切至【$($m.cn_name)】！当前配置：大小 ${px}px · 动态 ${aCnt} 枚 · 静态 ${sCnt} 枚（已自动记住偏好）"
-        $TxtStatus.Foreground = New-Brush "#4ADE80"
-    } catch {
-        $TxtStatus.Text = "应用失败：$($_.Exception.Message)"
-        $TxtStatus.Foreground = New-Brush "#F87171"
-    }
+    Apply-CurrentConfigNow
 })
 
 $BtnRestoreSnap.Add_Click({
@@ -565,7 +656,7 @@ $BtnOpenStudio.Add_Click({
     $target = if (Test-Path -LiteralPath $cand1) { $cand1 } elseif (Test-Path -LiteralPath $cand2) { $cand2 } else { $null }
     if ($target) {
         Start-Process -FilePath $target
-        $TxtStatus.Text = "✓ 已在默认浏览器打开离线 8× 热点校准工坊！"
+        $TxtStatus.Text = "✓ 已在默认浏览器打开离线 8× 热点校准工坊（含人物开关预览）！"
         $TxtStatus.Foreground = New-Brush "#E2C37B"
     } else {
         $TxtStatus.Text = "未找到离线热点校准工坊 HTML 文件。"

@@ -1,4 +1,4 @@
-/* CursorForge Web CSS Pack — Kimi (MOONLIT SILVER GOTHIC CURSOR COLLECTION) */
+/* CursorForge Web CSS Pack — Kimi · Character Mode (Character ON) */
 .cf-kimi, .cf-kimi * { cursor: url('./png64/01_Normal.png') 3 4, default; }
 .cf-kimi a, .cf-kimi button, .cf-kimi [role='button'] { cursor: url('./png64/15_Hand.png') 25 5, pointer !important; }
 .cf-kimi input[type='text'], .cf-kimi textarea { cursor: url('./png64/06_IBeam.png') 30 40, text !important; }
